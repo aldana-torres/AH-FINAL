@@ -1,0 +1,396 @@
+body {
+    background-color: #213263 !important;
+}
+
+body {
+    background-color: #213263;
+    color: #212529;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: white;
+}
+
+h2 {
+    font-weight: 600;
+    color: white !important;
+}
+
+h3 {
+    font-weight: 600;
+}
+
+/* NAVEGACIÓN */
+
+nav {
+    margin-bottom: 30px;
+}
+
+nav .btn {
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+/* BOTONES */
+
+.btn {
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+
+/* Botón principal */
+
+.btn-primary {
+    background-color: #f874a3 !important;
+    border-color: #f874a3 !important;
+    color: white !important;
+}
+
+.btn-primary:hover {
+    background-color: #e85f8f !important;
+    border-color: #e85f8f !important;
+    color: white !important;
+}
+
+/* Botón secundario */
+
+.btn-secondary {
+    background-color: #8c7ab8 !important;
+    border-color: #8c7ab8 !important;
+    color: white !important;
+}
+
+.btn-secondary:hover {
+    background-color: #7563a2 !important;
+    border-color: #7563a2 !important;
+    color: white !important;
+}
+
+
+/* Botón nuevo */
+
+.btn-success {
+    background-color: #65b89a !important;
+    border-color: #65b89a !important;
+    color: white !important;
+}
+
+.btn-success:hover {
+    background-color: #519f83 !important;
+    border-color: #519f83 !important;
+    color: white !important;
+}
+
+
+/* Botón editar */
+
+.btn-warning {
+    background-color: #f4b860 !important;
+    border-color: #f4b860 !important;
+    color: white !important;
+}
+
+.btn-warning:hover {
+    background-color: #dfa34d !important;
+    border-color: #dfa34d !important;
+    color: white !important;
+}
+
+
+/* Botón eliminar */
+
+.btn-danger {
+    background-color: #df6077 !important;
+    border-color: #df6077 !important;
+    color: white !important;
+}
+
+.btn-danger:hover {
+    background-color: #c94c63 !important;
+    border-color: #c94c63 !important;
+    color: white !important;
+}
+
+/* CARDS DE EVENTOS */
+
+.card {
+    border: none;
+    border-radius: 14px;
+    overflow: hidden;
+    background-color: white;
+    color: #212529;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card-img-top {
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-title {
+    font-weight: 600;
+    color: #213263;
+}
+
+.card-text {
+    color: #444;
+}
+
+.card-footer {
+    background-color: white;
+    border-top: none;
+}
+
+/* FORMULARIOS */
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #d5d5d5;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #f874a3;
+    box-shadow: 0 0 0 0.2rem rgba(248, 116, 163, 0.25);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #212529;
+}
+
+/* PÁGINA DE INICIO */
+
+.display-4 {
+    color: white;
+    font-weight: 700;
+}
+
+.lead {
+    color: #f8dce6;
+}
+
+.text-center p {
+    color: #f0e9ed;
+}
+
+/* DETALLE DEL EVENTO */
+
+.evento-detalle {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 15px !important;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    nav .btn {
+        margin-bottom: 8px;
+    }
+
+    .card-img-top {
+        height: 200px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 26px;
+    }
+
+    nav .btn {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .card-img-top {
+        height: 180px;
+    }
+
+    .card-footer .btn {
+        width: 100%;
+        margin-right: 0;
+    }
+}
+
+
+/* ==================================
+   FORMULARIO EDITAR EVENTO
+================================== */
+
+.contenedor-editar-evento {
+    max-width: 1000px;
+    margin: 35px auto 50px;
+    padding: 0 15px;
+}
+
+.encabezado-editar {
+    margin-bottom: 25px;
+    color: white;
+}
+
+.encabezado-editar .etiqueta-editar {
+    display: inline-block;
+    color: #f874a3;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.encabezado-editar h2 {
+    font-size: 32px;
+    font-weight: 700;
+    color: white !important;
+    margin-bottom: 8px;
+}
+
+.encabezado-editar p {
+    color: #d5d9e8;
+    margin: 0;
+}
+
+.tarjeta-editar-evento {
+    background-color: white;
+    border: none;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.20);
+}
+
+.tarjeta-editar-evento .card-body {
+    padding: 25px;
+}
+
+.tarjeta-editar-evento .form-label {
+    display: block;
+    color: #213263;
+    font-weight: 700;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.tarjeta-editar-evento .form-control,
+.tarjeta-editar-evento .form-select {
+    min-height: 46px;
+    border: 1px solid #dfe2ec;
+    border-radius: 9px;
+    padding: 11px 14px;
+    color: #263454;
+    background-color: #f9f9fc;
+    transition: 0.2s;
+}
+
+.tarjeta-editar-evento textarea.form-control {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.tarjeta-editar-evento .form-control:focus,
+.tarjeta-editar-evento .form-select:focus {
+    background-color: white;
+    border-color: #f874a3;
+    box-shadow: 0 0 0 3px rgba(248, 116, 163, 0.15);
+}
+
+.acciones-editar {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #ececf2;
+}
+
+.acciones-editar .btn {
+    padding: 12px 25px;
+    border-radius: 9px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-guardar {
+    background-color: #f874a3;
+    color: white;
+    border: none;
+}
+
+.btn-guardar:hover {
+    background-color: #e85f8f;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-cancelar {
+    background-color: #8c7ab8;
+    color: white;
+    border: none;
+}
+
+.btn-cancelar:hover {
+    background-color: #7563a2;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Título del detalle del evento */
+.titulo-detalle-evento {
+    color: #213263 !important;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+    .contenedor-editar-evento {
+        margin-top: 20px;
+        padding: 0 5px;
+    }
+
+    .encabezado-editar h2 {
+        font-size: 26px;
+    }
+
+    .tarjeta-editar-evento {
+        padding: 5px;
+    }
+
+    .tarjeta-editar-evento .card-body {
+        padding: 15px;
+    }
+
+    .acciones-editar {
+        flex-direction: column;
+    }
+
+    .acciones-editar .btn {
+        width: 100%;
+    }
+}
+
+.titulo-nuevo-evento {
+    color: #000000 !important;
+}
