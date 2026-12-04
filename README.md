@@ -1,178 +1,101 @@
 # Eventos Musicales
 
-## Descripción del proyecto
+Aplicación web para consultar eventos musicales y administrar la información de eventos, organizadores y usuarios. El proyecto está desarrollado con un frontend en React y un backend que expone una API REST.
 
-Eventos Musicales es una aplicación web que permite consultar y gestionar eventos musicales y sus organizadores.
+## Tecnologías
 
-El proyecto fue desarrollado como trabajo práctico del Parcial 2 de la materia Aplicaciones Híbridas, utilizando una arquitectura Full Stack que separa el frontend del backend.
+- **Frontend:** React, Vite y React Router.
+- **Backend:** Node.js y Express.
+- **Base de datos:** MongoDB.
+- **Autenticación:** JSON Web Token (JWT).
+- **Control de acceso:** middleware de autenticación y autorización por rol.
 
-La aplicación cuenta con dos tipos de acceso: usuarios y administradores. Los usuarios pueden registrarse e iniciar sesión, mientras que los administradores disponen de herramientas para gestionar eventos, organizadores y usuarios.
+## Funcionalidades
 
-## Tecnologías utilizadas
+### FrontOffice
+- Visualización de eventos musicales.
+- Consulta de información de eventos y organizadores.
+- Registro e inicio de sesión de usuarios.
+
+### BackOffice
+- Acceso a las secciones de administración según el rol.
+- Gestión de eventos: crear, consultar, modificar y eliminar.
+- Gestión de organizadores: crear, consultar, modificar y eliminar.
+- Gestión de usuarios: consultar, modificar y eliminar usuarios desde la administración.
+- Protección de operaciones administrativas mediante JWT y validación del rol.
+
+## Estructura general
+
+El proyecto separa el frontend del backend:
+
+- `frontend/`: aplicación React, páginas, componentes, contexto de autenticación y servicios para consumir la API.
+- `api/routes/`: rutas de la API REST.
+- `api/controller/`: controladores que reciben las solicitudes y responden al cliente.
+- `services/`: lógica de acceso y operaciones sobre los datos.
+- `middlewares/`: autenticación y autorización.
+- `src/`: configuración de Express, conexión a MongoDB y arranque del servidor.
+- `schemas/` o archivos de validación correspondientes: validaciones de datos del proyecto.
+
+## Ejecución local
+
+### Requisitos
+- Node.js y npm.
+- Una instancia de MongoDB accesible.
 
 ### Backend
-- Node.js
-- Express
-- MongoDB
-- JSON Web Tokens (JWT)
-- bcryptjs
 
-### Frontend
-- React
-- React Router DOM
-- Vite
-- JavaScript
-- CSS
-
-## Estructura del proyecto
-
-```text
-Parcial2-AH/
-├── api/
-├── controllers/
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   └── services/
-│   ├── package.json
-│   └── ...
-├── middlewares/
-├── page/
-├── public/
-├── routes/
-├── services/
-├── src/
-├── views/
-├── .env
-├── package.json
-└── README.md
-```
-
-## Requisitos previos
-
-Para ejecutar el proyecto localmente se necesita:
-
-- Node.js y npm.
-- MongoDB local o una cuenta de MongoDB Atlas.
-- Visual Studio Code u otro editor de código.
-- Un navegador web.
-
-## Instalación y configuración
-
-### 1. Descargar el proyecto
-
-Clonar el repositorio o descargarlo desde GitHub y abrir la carpeta `Parcial2-AH` en Visual Studio Code.
-
-### 2. Instalar las dependencias del backend
-
-Desde una terminal ubicada en la carpeta principal:
+Desde la carpeta raíz del repositorio:
 
 ```bash
 npm install
 ```
 
-### 3. Configurar las variables de entorno del backend
-
-Crear un archivo `.env` en la carpeta principal y configurar las siguientes variables:
+Crear un archivo `.env` en la raíz con las variables necesarias:
 
 ```env
-PORT=3333
-JWT_SECRET=tu_clave_secreta
 MONGO_URI=tu_uri_de_mongodb
+JWT_SECRET=tu_clave_secreta
 ```
 
-Reemplazar los valores de ejemplo por los correspondientes a la configuración local de MongoDB.
-
-No compartir el archivo `.env` ni subirlo al repositorio, ya que contiene información sensible.
-
-### 4. Iniciar el backend
-
-Desde la carpeta principal:
+Iniciar el servidor en modo desarrollo:
 
 ```bash
 npm run dev
 ```
 
-El servidor se ejecutará localmente en:
+### Frontend
 
-```text
-http://localhost:3333
-```
-
-### 5. Instalar las dependencias del frontend
-
-Abrir una segunda terminal y ubicarse dentro de la carpeta `frontend`:
+Desde otra terminal:
 
 ```bash
 cd frontend
 npm install
 ```
 
-### 6. Configurar el frontend
-
-Crear un archivo `.env` dentro de la carpeta `frontend` con la siguiente variable:
+Crear `frontend/.env` con la URL de la API local:
 
 ```env
 VITE_API_URL=http://localhost:3333
 ```
 
-Esta variable indica la dirección del backend que utilizará el frontend.
-
-### 7. Iniciar el frontend
-
-Desde la carpeta `frontend`:
+Iniciar Vite:
 
 ```bash
 npm run dev
 ```
 
-Vite mostrará la dirección local para acceder a la aplicación, normalmente:
-
-```text
-http://localhost:5173
-```
-
-## Base de datos
-
-El proyecto utiliza MongoDB con una base de datos llamada `AH20232CP1`.
-
-Las colecciones principales son:
-
-- **Users:** almacena los usuarios registrados y sus roles.
-- **Events:** almacena los eventos musicales.
-- **Organizers:** almacena los organizadores de eventos.
-
-La conexión se realiza mediante MongoDB y la URI se configura a través de la variable de entorno `MONGO_URI`.
-
-## Funcionalidades principales
-
-- Registro e inicio de sesión de usuarios.
-- Autenticación mediante JSON Web Tokens (JWT).
-- Almacenamiento seguro de contraseñas mediante hashing con bcrypt.
-- Gestión de sesiones y perfiles de usuario.
-- Control de acceso según el rol del usuario.
-- Consulta de eventos musicales.
-- Creación, edición y eliminación de eventos.
-- Consulta y gestión de organizadores.
-- Creación, edición y eliminación de organizadores.
-- Gestión de usuarios desde el panel de administración.
-- Validación de datos en frontend y backend.
-- Protección de rutas y operaciones administrativas mediante middleware de autenticación y autorización.
+Abrir la URL local que informa Vite en la terminal.
 
 ## Aplicación publicada
 
-El proyecto se encuentra desplegado y disponible para su acceso desde internet.
+- **Frontend:** https://ah-final-phi.vercel.app/
+- **Backend:** https://ah-final-api.onrender.com/
+- **Repositorio:** https://github.com/aldana-torres/AH-FINAL
 
-- **Frontend:** https://ah-final-phi.vercel.app
-- **Backend:** https://ah-final-api.onrender.com
+## Seguridad
 
-El frontend está alojado en Vercel y el backend en Render. La base de datos se encuentra alojada en MongoDB Atlas.
+Las variables de entorno contienen datos de conexión y claves privadas. No deben subirse al repositorio ni compartirse públicamente. En producción, las variables se configuran desde los paneles de Vercel y Render.
 
-## Autoras
+## Nota
 
-**Aldana Torres y Micaela Valente**
-
-Proyecto académico desarrollado para la materia Aplicaciones Híbridas – Parcial 2.
+El servicio gratuito del backend puede entrar en reposo por inactividad. Por eso, la primera solicitud después de un período sin uso puede tardar en responder.
