@@ -16,6 +16,7 @@ function Eventos() {
     const [cargando, setCargando] = useState(true)
     const [error, setError] = useState("")
     const [mensaje, setMensaje] = useState("")
+    const [eventoAEliminar, setEventoAEliminar] = useState(null)
 
     async function cargarEventos() {
         try {
@@ -32,26 +33,22 @@ function Eventos() {
         cargarEventos()
     }, [])
 
-    async function manejarEliminar(id) {
-        const confirmar = window.confirm(
-            "¿Estás seguro de que querés eliminar este evento?"
+async function manejarEliminar(id) {
+    try {
+        await eliminarEvento(id)
+
+        setEventos(eventosActuales =>
+            eventosActuales.filter(evento => evento._id !== id)
         )
 
-        if (!confirmar) return
-
-        try {
-            await eliminarEvento(id)
-
-            setEventos(eventosActuales =>
-                eventosActuales.filter(evento => evento._id !== id)
-            )
-
-            setMensaje("Evento eliminado correctamente.")
-            setError("")
-        } catch (error) {
-            setError(error.message || "No se pudo eliminar el evento.")
-        }
+        setMensaje("Evento eliminado correctamente.")
+        setError("")
+    } catch (error) {
+        setError(error.message || "No se pudo eliminar el evento.")
+    } finally {
+        setEventoAEliminar(null)
     }
+}
 
     if (cargando) {
         return <h2>Cargando eventos...</h2>
@@ -136,7 +133,7 @@ function Eventos() {
                                     <button
                                         type="button"
                                         className="btn-accion btn-eliminar"
-                                        onClick={() => manejarEliminar(evento._id)}
+                                        onClick={() => setEventoAEliminar(evento)}
                                     >
                                         Eliminar
                                     </button>
@@ -146,6 +143,35 @@ function Eventos() {
                     ))
                 )}
             </div>
+
+            {eventoAEliminar && (
+            <div className="modal-overlay">
+                <div className="modal-confirmacion">
+                    <h2>Eliminar evento</h2>
+
+                    <p>
+                        ¿Estás segura de que querés eliminar
+                        este evento?
+                    </p>
+
+                    <div className="modal-acciones">
+                        <button
+                            className="btn-modal-cancelar"
+                            onClick={() => setEventoAEliminar(null)}
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            className="btn-modal-eliminar"
+                            onClick={() => manejarEliminar(eventoAEliminar._id)}
+                        >
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        )}
         </main>
     )
 }

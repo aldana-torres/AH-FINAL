@@ -16,6 +16,7 @@ function Organizadores() {
     const [mensaje, setMensaje] = useState("")
     const [nombre, setNombre] = useState("")
     const [editando, setEditando] = useState(null)
+    const [organizadorAEliminar, setOrganizadorAEliminar] = useState(null)
 
     async function cargarOrganizadores() {
         try {
@@ -78,25 +79,21 @@ function Organizadores() {
         setError("")
     }
 
-    async function borrarOrganizador(id) {
-        const confirmar = window.confirm(
-            "¿Estás segura de que querés eliminar este organizador?"
-        )
+async function borrarOrganizador(id) {
+    try {
+        setError("")
+        setMensaje("")
 
-        if (!confirmar) return
+        await eliminarOrganizador(id)
 
-        try {
-            setError("")
-            setMensaje("")
-
-            await eliminarOrganizador(id)
-
-            setMensaje("Organizador eliminado correctamente.")
-            await cargarOrganizadores()
-        } catch (error) {
-            setError(error.message)
-        }
+        setMensaje("Organizador eliminado correctamente.")
+        await cargarOrganizadores()
+    } catch (error) {
+        setError(error.message)
+    } finally {
+        setOrganizadorAEliminar(null)
     }
+}
 
     function cancelarEdicion() {
         setEditando(null)
@@ -172,7 +169,7 @@ function Organizadores() {
                                 <button
                                     type="button"
                                     className="btn-accion btn-eliminar"
-                                    onClick={() => borrarOrganizador(organizador._id)}
+                                    onClick={() => setOrganizadorAEliminar(organizador)}
                                 >
                                     Eliminar
                                 </button>
@@ -181,6 +178,35 @@ function Organizadores() {
                     </article>
                 ))}
             </div>
+
+            {organizadorAEliminar && (
+            <div className="modal-overlay">
+                <div className="modal-confirmacion">
+                    <h2>Eliminar organizador</h2>
+
+                    <p>
+                        ¿Estás segura de que querés eliminar
+                        este organizador?
+                    </p>
+
+                    <div className="modal-acciones">
+                        <button
+                            className="btn-modal-cancelar"
+                            onClick={() => setOrganizadorAEliminar(null)}
+                        >
+                            Cancelar
+                        </button>
+
+                        <button
+                            className="btn-modal-eliminar"
+                            onClick={() => borrarOrganizador(organizadorAEliminar._id)}
+                        >
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        )}
         </main>
     )
 }

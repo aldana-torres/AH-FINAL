@@ -95,9 +95,10 @@ function GestionarUsuarios() {
             {mensaje && <p className="mensaje-exito">{mensaje}</p>}
 
             {editando && (
-                <form onSubmit={guardarUsuario} className="formulario-usuario">
-                    <h2>Editar usuario</h2>
+            <form onSubmit={guardarUsuario} className="formulario-usuario">
+                <h2>Editar usuario</h2>
 
+                <div className="campo-usuario">
                     <label>Nombre</label>
                     <input
                         type="text"
@@ -105,7 +106,9 @@ function GestionarUsuarios() {
                         onChange={e => setNombre(e.target.value)}
                         required
                     />
+                </div>
 
+                <div className="campo-usuario">
                     <label>Email</label>
                     <input
                         type="email"
@@ -113,7 +116,9 @@ function GestionarUsuarios() {
                         onChange={e => setEmail(e.target.value)}
                         required
                     />
+                </div>
 
+                <div className="campo-usuario">
                     <label>Rol</label>
                     <select
                         value={rol}
@@ -122,13 +127,16 @@ function GestionarUsuarios() {
                         <option value="usuario">Usuario</option>
                         <option value="admin">Administrador</option>
                     </select>
+                </div>
 
+                <div className="acciones-formulario-usuario">
                     <button type="submit">Guardar cambios</button>
                     <button type="button" onClick={cancelarEdicion}>
                         Cancelar
                     </button>
-                </form>
-            )}
+                </div>
+            </form>
+        )}
 
             <div className="eventos-listado">
                 {usuarios.map(usuario => (
@@ -141,11 +149,19 @@ function GestionarUsuarios() {
                         </p>
 
                         <div className="evento-acciones">
-                            <button onClick={() => prepararEdicion(usuario)}>
+                            <button
+                                type="button"
+                                className="btn-accion btn-editar"
+                                onClick={() => prepararEdicion(usuario)}
+                            >
                                 Editar
                             </button>
 
-                            <button onClick={() => borrarUsuario(usuario._id)}>
+                            <button
+                                type="button"
+                                className="btn-accion btn-eliminar"
+                                onClick={() => borrarUsuario(usuario._id)}
+                            >
                                 Eliminar
                             </button>
                         </div>

@@ -33,54 +33,70 @@
 
 .navbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    padding: 20px 5%;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 25px 4%;
     border-bottom: 1px solid #352b42;
 }
 
 .logo {
+    flex: 0 0 100%;
     margin: 0;
     color: #c69aff;
-    font-size: 24px;
+    font-size: 45px;
+    text-align: center;
 }
 
-.nav-links {
-    display: flex;
-    gap: 30px;
+.nav-links,
+.nav-buttons {
+    display: contents;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-buttons a,
+.nav-buttons button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-width: max-content;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
     color: #ffffff;
+    font-family: inherit;
     font-size: 16px;
     text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
 }
 
 .nav-links a:hover {
     color: #c69aff;
 }
 
-.nav-buttons {
-    display: flex;
-    gap: 12px;
-}
-
 .nav-buttons a,
 .nav-buttons button {
-    padding: 10px 18px;
-    border: 1px solid #c69aff;
-    border-radius: 8px;
-    background: transparent;
-    color: #ffffff;
-    font-size: 14px;
-    text-decoration: none;
-    cursor: pointer;
+    border-color: #c69aff;
 }
 
 .nav-buttons .btn-registro {
     border-color: #9b59d0;
     background: #9b59d0;
+}
+
+.nav-buttons a:hover,
+.nav-buttons button:hover {
+    background: #49345d;
+}
+
+.nav-buttons .btn-registro:hover {
+    background: #8545bd;
 }
 
 /* ==================================
@@ -203,27 +219,27 @@
 /* Botones de administración */
 
 .evento-acciones {
-    display: grid;
-    grid-template-columns: repeat(2, 110px);
+    display: flex;
     align-items: center;
     justify-content: start;
     gap: 12px;
     width: 100%;
     box-sizing: border-box;
-    margin-top: auto;
+    margin-top: 20px;
     padding-top: 20px;
     border-top: 1px solid #49345d;
 }
 
 .evento-acciones .btn-accion {
     display: flex;
+    flex: 1;
     align-items: center;
     justify-content: center;
     width: 110px;
     height: 46px;
     box-sizing: border-box;
     margin: 0;
-    padding: 0;
+    padding: 10px 18px;
     border: none;
     border-radius: 9px;
     color: #ffffff;
@@ -431,20 +447,169 @@
     margin-top: auto;
 }
 
-@media (max-width: 768px) {
-    .organizador-formulario {
-        width: 100%;
-    }
+/* Ventana de confirmación */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
 }
 
-@media (max-width: 480px) {
-    .organizador-formulario {
-        padding: 20px;
-    }
+.modal-confirmacion {
+    width: 100%;
+    max-width: 430px;
+    background: #241c30;
+    border: 1px solid #604779;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
 
-    .organizador-formulario-acciones {
-        flex-direction: column;
-    }
+.modal-confirmacion h2 {
+    color: #c69aff;
+    margin-bottom: 15px;
+}
+
+.modal-confirmacion p {
+    color: #c5b9d6;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.modal-acciones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.modal-acciones button {
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-modal-cancelar {
+    background: transparent;
+    border: 1px solid #c69aff;
+    color: white;
+}
+
+.btn-modal-cancelar:hover {
+    background: #49345d;
+}
+
+.btn-modal-eliminar {
+    background: #9b59d0;
+    border: 1px solid #9b59d0;
+    color: white;
+}
+
+.btn-modal-eliminar:hover {
+    background: #8142b5;
+}
+
+/* Formulario de edición de usuarios */
+.pagina-usuarios .formulario-usuario {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #241a2d;
+    border: 1px solid #51365f;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    text-align: left;
+}
+
+.pagina-usuarios .formulario-usuario h2 {
+    text-align: center;
+    margin: 0 0 10px;
+    color: white;
+}
+
+.pagina-usuarios .campo-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pagina-usuarios .campo-usuario label {
+    color: #d9baff;
+    font-weight: 600;
+}
+
+.pagina-usuarios .campo-usuario input,
+.pagina-usuarios .campo-usuario select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #76518d;
+    border-radius: 8px;
+    background: #17111e;
+    color: white;
+    font-size: 15px;
+}
+
+.pagina-usuarios .acciones-formulario-usuario {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.pagina-usuarios .acciones-formulario-usuario button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #9b59d0;
+    background: #9b59d0;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagina-usuarios .acciones-formulario-usuario button:hover {
+    background: #8545bd;
+}
+
+.pagina-usuarios .acciones-formulario-usuario button:last-child {
+    background: transparent;
+    border-color: #c69aff;
+}
+
+.pagina-usuarios .acciones-formulario-usuario button:last-child:hover {
+    background: #49345d;
+}
+
+/* ==================================
+   PERFIL DE USUARIO
+================================== */
+
+.pagina-formulario h1 {
+    text-align: center;
+}
+
+.pagina-formulario > p {
+    text-align: center;
+}
+
+.perfil-info {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.perfil-info p {
+    text-align: left;
 }
 
 /* ==================================
@@ -453,13 +618,13 @@
 
 @media (max-width: 768px) {
     .navbar {
-        flex-direction: column;
+        gap: 16px;
+        padding: 22px 4%;
     }
 
     .nav-links,
     .nav-buttons {
-        flex-wrap: wrap;
-        justify-content: center;
+        gap: 10px 14px;
     }
 
     .presentacion h1 {
@@ -469,20 +634,62 @@
     .eventos-listado {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .organizador-formulario {
+        width: 100%;
+    }
 }
 
 @media (max-width: 480px) {
+    .navbar {
+        padding: 20px 16px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .nav-links,
+    .nav-buttons {
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .nav-buttons a,
+    .nav-buttons button {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
     .eventos-listado {
         grid-template-columns: 1fr;
     }
 
     .evento-acciones {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
 
     .evento-acciones .btn-accion {
         width: 100%;
+    }
+
+    .organizador-formulario {
+        padding: 20px;
+    }
+
+    .organizador-formulario-acciones {
+        flex-direction: column;
+    }
+
+    .pagina-usuarios .formulario-usuario {
+        padding: 20px;
+    }
+
+    .pagina-usuarios .acciones-formulario-usuario {
+        flex-direction: column;
     }
 }
 
